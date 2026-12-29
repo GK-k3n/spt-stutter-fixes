@@ -4,8 +4,8 @@ Small client mods for SPT 5.0 that shorten recurring stutters. They smooth out s
 
 | Mod | What it does | Needs |
 |---|---|---|
-| [GKken-FasterInventoryOpening](src/GKken-FasterInventoryOpening) | prepares the inventory's container views in advance, so the hitch when opening it is shorter | – |
-| [GKken-LessModMemoryStutter](src/GKken-LessModMemoryStutter) | less garbage from client mods, cleared in small portions, so the regular short stutters get shorter (pause times measured with a private build) | – |
+| [Faster Inventory](src/GKken-FasterInventoryOpening) | prepares the inventory's container views in advance, so the hitch when opening it is shorter | – |
+| [Less Mod Stutter](src/GKken-LessModMemoryStutter) | less garbage from client mods, cleared in small portions, so the regular short stutters get shorter (pause times measured with a private build) | – |
 
 Tested on one PC only so far (Linux with Proton), on SPT 5.0.0 and 5.0.1. Each mod's page says exactly what was tested. Native Windows is not tested yet.
 

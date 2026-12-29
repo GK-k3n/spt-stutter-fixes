@@ -1,6 +1,8 @@
-# GKken-FasterInventoryOpening
+# Faster Inventory
 
 A small client mod for SPT 5.0.0 and 5.0.1 that makes the hitch when opening the inventory shorter.
+
+The files and folders of this mod are called `GKken-FasterInventoryOpening`.
 
 ## What it does
 

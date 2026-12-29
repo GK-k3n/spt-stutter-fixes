@@ -1,6 +1,8 @@
-# GKken-LessModMemoryStutter
+# Less Mod Stutter
 
 A client mod for SPT 5.0.0 and 5.0.1 that reduces short, regular stutters caused by the garbage that mods leave in memory.
+
+The files and folders of this mod are called `GKken-LessModMemoryStutter`.
 
 **Please note: this mod patches the runtime that all client mods share (Il2CppInterop, part of BepInEx).** It changes that code in memory only, no files. A fault here could affect other mods too. If you see odd problems, remove this mod first and test again.
 
@@ -23,7 +25,7 @@ The total pause time per minute stays roughly the same. The gain is that most pa
 
 This was measured with a private build of the same code on **one** PC: Linux with Proton, Ryzen 7 7800X3D, 61 GB RAM, RTX 5090, SPT 5.0.0, Fika 3.0.0 and many other mods.
 
-The released file was checked on SPT 5.0.0 and 5.0.1 in one Factory raid per run on a Fika headless client, so without a picture. This check measured the amount of garbage, not the pause times. Only Fika and test tools were installed, on 5.0.0 also GKken-FikaHeadlessLite. On 5.0.1, 25 empty test components stood in for other mods: 0.4-0.8 MB/s of garbage without this mod, about 0.1 MB/s with it.
+The released file was checked on SPT 5.0.0 and 5.0.1 in one Factory raid per run on a Fika headless client, so without a picture. This check measured the amount of garbage, not the pause times. Only Fika and test tools were installed, on 5.0.0 also Fika Headless Lite. On 5.0.1, 25 empty test components stood in for other mods: 0.4-0.8 MB/s of garbage without this mod, about 0.1 MB/s with it.
 
 - **Not tested:** native Windows, and the released file in a normal game with a picture.
 - With few mods you may notice nothing. The mod does not promise more FPS, and it does not help with stutters that have other causes.
