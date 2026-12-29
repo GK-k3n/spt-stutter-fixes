@@ -1,0 +1,31 @@
+<Project Sdk="Microsoft.NET.Sdk" InitialTargets="CheckSptPath">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <AssemblyName>GKken-LessModMemoryStutter</AssemblyName>
+    <RootNamespace>GKken.LessModMemoryStutter</RootNamespace>
+    <Version>0.9.0</Version>
+    <Product>GKken-LessModMemoryStutter</Product>
+    <Description>Avoids garbage in the shared mod runtime Il2CppInterop.</Description>
+    <Nullable>disable</Nullable>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <DebugType>none</DebugType>
+    <GenerateDependencyFile>false</GenerateDependencyFile>
+    <PathMap>$(MSBuildProjectDirectory)=/src</PathMap>
+    <IncludeSourceRevisionInInformationalVersion>false</IncludeSourceRevisionInInformationalVersion>
+  </PropertyGroup>
+  <!-- SPT = your SPT folder, the one that contains BepInEx. Set it as an environment variable or with -p:SPT=... -->
+  <Target Name="CheckSptPath">
+    <Error Condition="'$(SPT)' == ''" Text="The property SPT is not set. Point it to your SPT folder (the one that contains BepInEx), for example: dotnet build -c Release -p:SPT=&quot;C:\SPT&quot;" />
+    <Error Condition="!Exists('$(SPT)/BepInEx/core/BepInEx.Core.dll')" Text="No BepInEx found in '$(SPT)'. The property SPT must point to the SPT folder that contains BepInEx." />
+    <Error Condition="!Exists('$(SPT)/BepInEx/interop/Assembly-CSharp.dll')" Text="'$(SPT)/BepInEx/interop' has no game assemblies yet. Start the game once with SPT, then build again." />
+  </Target>
+  <ItemGroup>
+    <Reference Include="$(SPT)/BepInEx/core/0Harmony.dll" Private="false" />
+    <Reference Include="$(SPT)/BepInEx/core/BepInEx.Core.dll" Private="false" />
+    <Reference Include="$(SPT)/BepInEx/core/BepInEx.Unity.Common.dll" Private="false" />
+    <Reference Include="$(SPT)/BepInEx/core/BepInEx.Unity.IL2CPP.dll" Private="false" />
+    <Reference Include="$(SPT)/BepInEx/core/Il2CppInterop.Common.dll" Private="false" />
+    <Reference Include="$(SPT)/BepInEx/core/Il2CppInterop.Runtime.dll" Private="false" />
+    <Reference Include="$(SPT)/BepInEx/interop/*.dll" Private="false" />
+  </ItemGroup>
+</Project>
