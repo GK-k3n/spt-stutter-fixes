@@ -27,7 +27,19 @@ This was measured with a private build of the same code on **one** PC: Linux wit
 
 The released file was checked on SPT 5.0.0 and 5.0.1 in one Factory raid per run on a Fika headless client, so without a picture. This check measured the amount of garbage, not the pause times. Only Fika and test tools were installed, on 5.0.0 also Fika Headless Lite. On 5.0.1, 25 empty test components stood in for other mods: 0.4-0.8 MB/s of garbage without this mod, about 0.1 MB/s with it.
 
-- **Not tested:** native Windows, and the released file in a normal game with a picture.
+The released file was also tested in a normal game with a picture: SPT 5.0.1, one 16-minute offline Factory raid, both parts of the mod switched off and on during the raid. Dynamic Maps 1.4.1, Faster Inventory and a test plugin standing in for many other mods were installed.
+
+| Same raid | Switched off | Switched on |
+|---|---|---|
+| Garbage from mods | 1.8 MB/s | 1.0 MB/s |
+| Typical pause per collection | about 2.3 ms | about 0.9 ms |
+| Collections per minute | about 2 | about 15 |
+| Total pause per minute | about 5 ms | about 17 ms |
+| FPS | 118 | 118 |
+
+In this small setup the pauses were already too short to notice without the mod, so there was no visible difference. The mod is meant for setups with many mods, where single pauses get long. It caused no errors in the log.
+
+- **Not tested:** native Windows.
 - With few mods you may notice nothing. The mod does not promise more FPS, and it does not help with stutters that have other causes.
 
 ## Requirements and install
