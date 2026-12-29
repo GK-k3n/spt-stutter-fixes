@@ -1,0 +1,9 @@
+bin/
+obj/
+dist/
+*.dll
+*.exe
+*.zip
+*.7z
+*.log
+*.cfg

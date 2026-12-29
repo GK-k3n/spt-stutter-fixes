@@ -1,0 +1,30 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <AssemblyName>GKken-FasterInventoryOpening</AssemblyName>
+    <RootNamespace>GKken.FasterInventoryOpening</RootNamespace>
+    <Version>0.9.0</Version>
+    <Product>GKken-FasterInventoryOpening</Product>
+    <Description>Creates the container slot views of the inventory in advance.</Description>
+    <Nullable>disable</Nullable>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <DebugType>none</DebugType>
+    <GenerateDependencyFile>false</GenerateDependencyFile>
+    <PathMap>$(MSBuildProjectDirectory)=/src</PathMap>
+    <IncludeSourceRevisionInInformationalVersion>false</IncludeSourceRevisionInInformationalVersion>
+  </PropertyGroup>
+  <!-- SPT = path to the SPT folder that contains BepInEx, e.g. dotnet build -c Release -p:SPT="C:\SPT" -->
+  <Target Name="CheckSptPath" BeforeTargets="PrepareForBuild;ResolveAssemblyReferences">
+    <Error Condition="'$(SPT)' == ''" Text="The property SPT is not set. Pass the path to the SPT folder that contains BepInEx, for example: dotnet build -c Release -p:SPT=&quot;C:\SPT&quot;" />
+    <Error Condition="!Exists('$(SPT)/BepInEx/interop')" Text="No BepInEx/interop folder found in &quot;$(SPT)&quot;. SPT must be the folder that contains BepInEx, and the game must have been started once so that BepInEx has created the interop files." />
+  </Target>
+  <ItemGroup>
+    <Reference Include="$(SPT)/BepInEx/core/0Harmony.dll" Private="false" />
+    <Reference Include="$(SPT)/BepInEx/core/BepInEx.Core.dll" Private="false" />
+    <Reference Include="$(SPT)/BepInEx/core/BepInEx.Unity.Common.dll" Private="false" />
+    <Reference Include="$(SPT)/BepInEx/core/BepInEx.Unity.IL2CPP.dll" Private="false" />
+    <Reference Include="$(SPT)/BepInEx/core/Il2CppInterop.Common.dll" Private="false" />
+    <Reference Include="$(SPT)/BepInEx/core/Il2CppInterop.Runtime.dll" Private="false" />
+    <Reference Include="$(SPT)/BepInEx/interop/*.dll" Private="false" />
+  </ItemGroup>
+</Project>
